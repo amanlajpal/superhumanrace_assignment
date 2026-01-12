@@ -13,14 +13,24 @@ export default function App() {
   const activePage = pages.find(p => p.id === activePageId);
 
   // ---------- LOAD ----------
+
   useEffect(() => {
-    const saved = localStorage.getItem("builder_pages");
-    if (saved) setPages(JSON.parse(saved));
+    fetch(`${import.meta.env.BASE_URL}/api/pages`)
+      .then(res => res.json())
+      .then(setPages);
   }, []);
 
   // ---------- SAVE ----------
   const savePages = () => {
-    localStorage.setItem("builder_pages", JSON.stringify(pages));
+    fetch(`${import.meta.env.BASE_URL}/api/pages`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: activePage.id,
+        page_name: activePage.name,
+        widgets: activePage.widgets,
+      }),
+    });
     alert("Saved successfully ✅");
   };
 
@@ -132,9 +142,8 @@ export default function App() {
             <div
               key={p.id}
               onClick={() => setActivePageId(p.id)}
-              className={`px-2 py-1 rounded cursor-pointer ${
-                p.id === activePageId ? "bg-blue-200" : "hover:bg-gray-200"
-              }`}
+              className={`px-2 py-1 rounded cursor-pointer ${p.id === activePageId ? "bg-blue-200" : "hover:bg-gray-200"
+                }`}
             >
               {p.name}
             </div>
