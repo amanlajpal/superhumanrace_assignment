@@ -15,6 +15,7 @@ export default function App() {
   // ---------- LOAD ----------
 
   useEffect(() => {
+    console.log("Loading")
     fetch(`${import.meta.env.BASE_URL}/api/pages`)
       .then(res => res.json())
       .then(setPages);
@@ -22,6 +23,7 @@ export default function App() {
 
   // ---------- SAVE ----------
   const savePages = () => {
+    console.log("Saving In Progress")
     fetch(`${import.meta.env.BASE_URL}/api/pages`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
