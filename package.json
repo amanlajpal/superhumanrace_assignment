@@ -1,0 +1,19 @@
+{
+  "name": "transaction_insights",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Aman Lajpal",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bin": {
+    "ti": "./transaction_analysis.js"
+  },
+  "dependencies": {
+    "csv-parser": "^3.2.0",
+    "pg": "^8.16.3"
+  }
+}
