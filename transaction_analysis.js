@@ -51,5 +51,34 @@ stream.on('end', async () => {
     }
 
     console.log('CSV import completed');
+
+    await printTotalTransactionAmountPerUser()
+    await printTop10UsersWithHighestTotalTransactions()
+
     await pool.end();
 });
+
+async function printTotalTransactionAmountPerUser() {
+    console.log("Printing Total Transactions Amount Per User")
+
+    const rows = (await pool.query(`
+        SELECT user_id, SUM(amount) AS total_transaction_amount 
+        FROM trans 
+        GROUP BY user_id;
+        `)).rows
+
+    console.table(rows);
+}
+
+async function printTop10UsersWithHighestTotalTransactions() {
+    console.log("Printing Top 10 Users With Highest Total Transactions");
+
+    const rows = (await pool.query(`
+        SELECT user_id, SUM(amount) AS total_transaction_amount 
+        FROM trans GROUP BY user_id 
+        ORDER BY total_transaction_amount DESC
+        LIMIT 10;
+        `)).rows
+
+    console.table(rows);
+}
