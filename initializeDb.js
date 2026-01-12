@@ -1,7 +1,7 @@
-import client from "./db.js";
+import pool from "./db.js";
 
 try {
-    const createdTransaction = await client.query(`CREATE TABLE trans (
+    const createdTransaction = await pool.query(`CREATE TABLE trans (
         id SERIAL PRIMARY KEY,
         user_id INTEGER NOT NULL,
         amount NUMERIC(10, 2) NOT NULL,

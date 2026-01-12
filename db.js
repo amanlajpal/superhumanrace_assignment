@@ -1,6 +1,6 @@
-import { Client } from "pg";
+import { Pool } from "pg";
 
-const client = new Client({
+const pool = new Pool({
     database: "transactions",
     host: "localhost",
     port: 5432,
@@ -8,7 +8,7 @@ const client = new Client({
     user: "postgres"
 })
 
-client.connect()
+pool.connect()
     .then(() => {
         console.log("Db Connected successfully!")
     })
@@ -16,4 +16,4 @@ client.connect()
         console.error(error);
     })
 
-export default client;
+export default pool;
