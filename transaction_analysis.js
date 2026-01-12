@@ -46,16 +46,21 @@ stream.on('data', async (row) => {
 });
 
 stream.on('end', async () => {
-    if (batch.length > 0) {
-        await insertBatch(batch);
+    try {
+        if (batch.length > 0) {
+            await insertBatch(batch);
+        }
+
+        console.log('CSV import completed');
+
+        await printTotalTransactionAmountPerUser()
+        await printTop10UsersWithHighestTotalTransactions()
+    } catch (error) {
+        console.error(error);
     }
-
-    console.log('CSV import completed');
-
-    await printTotalTransactionAmountPerUser()
-    await printTop10UsersWithHighestTotalTransactions()
-
-    await pool.end();
+    finally {
+        await pool.end();
+    }
 });
 
 async function printTotalTransactionAmountPerUser() {
